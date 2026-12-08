@@ -23,7 +23,12 @@ var _ MappedNullable = &ListDocumentTriples200Response{}
 // ListDocumentTriples200Response struct for ListDocumentTriples200Response
 type ListDocumentTriples200Response struct {
 	Triples []ListDocumentTriples200ResponseTriplesInner `json:"triples"`
+	// Triples in this page
 	Count float32 `json:"count"`
+	// True when more triples follow this page
+	HasMore bool `json:"hasMore"`
+	// Pass as `offset` to read the next page
+	NextOffset *float32 `json:"nextOffset,omitempty"`
 }
 
 type _ListDocumentTriples200Response ListDocumentTriples200Response
@@ -32,10 +37,11 @@ type _ListDocumentTriples200Response ListDocumentTriples200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListDocumentTriples200Response(triples []ListDocumentTriples200ResponseTriplesInner, count float32) *ListDocumentTriples200Response {
+func NewListDocumentTriples200Response(triples []ListDocumentTriples200ResponseTriplesInner, count float32, hasMore bool) *ListDocumentTriples200Response {
 	this := ListDocumentTriples200Response{}
 	this.Triples = triples
 	this.Count = count
+	this.HasMore = hasMore
 	return &this
 }
 
@@ -95,6 +101,62 @@ func (o *ListDocumentTriples200Response) SetCount(v float32) {
 	o.Count = v
 }
 
+// GetHasMore returns the HasMore field value
+func (o *ListDocumentTriples200Response) GetHasMore() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasMore
+}
+
+// GetHasMoreOk returns a tuple with the HasMore field value
+// and a boolean to check if the value has been set.
+func (o *ListDocumentTriples200Response) GetHasMoreOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.HasMore, true
+}
+
+// SetHasMore sets field value
+func (o *ListDocumentTriples200Response) SetHasMore(v bool) {
+	o.HasMore = v
+}
+
+// GetNextOffset returns the NextOffset field value if set, zero value otherwise.
+func (o *ListDocumentTriples200Response) GetNextOffset() float32 {
+	if o == nil || IsNil(o.NextOffset) {
+		var ret float32
+		return ret
+	}
+	return *o.NextOffset
+}
+
+// GetNextOffsetOk returns a tuple with the NextOffset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListDocumentTriples200Response) GetNextOffsetOk() (*float32, bool) {
+	if o == nil || IsNil(o.NextOffset) {
+		return nil, false
+	}
+	return o.NextOffset, true
+}
+
+// HasNextOffset returns a boolean if a field has been set.
+func (o *ListDocumentTriples200Response) HasNextOffset() bool {
+	if o != nil && !IsNil(o.NextOffset) {
+		return true
+	}
+
+	return false
+}
+
+// SetNextOffset gets a reference to the given float32 and assigns it to the NextOffset field.
+func (o *ListDocumentTriples200Response) SetNextOffset(v float32) {
+	o.NextOffset = &v
+}
+
 func (o ListDocumentTriples200Response) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -107,6 +169,10 @@ func (o ListDocumentTriples200Response) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["triples"] = o.Triples
 	toSerialize["count"] = o.Count
+	toSerialize["hasMore"] = o.HasMore
+	if !IsNil(o.NextOffset) {
+		toSerialize["nextOffset"] = o.NextOffset
+	}
 	return toSerialize, nil
 }
 
@@ -117,6 +183,7 @@ func (o *ListDocumentTriples200Response) UnmarshalJSON(data []byte) (err error) 
 	requiredProperties := []string{
 		"triples",
 		"count",
+		"hasMore",
 	}
 
 	allProperties := make(map[string]interface{})
