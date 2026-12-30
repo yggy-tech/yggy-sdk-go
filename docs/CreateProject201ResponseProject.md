@@ -8,14 +8,18 @@ Name | Type | Description | Notes
 **Slug** | **string** |  | 
 **Name** | **string** |  | 
 **Color** | **string** |  | 
+**Icon** | **NullableString** | Shown in place of the initials; null shows the initials | 
+**Image** | **NullableString** | Path of the uploaded image, shown before icon and initials; null without one | 
 **OrganizationId** | **string** |  | 
 **ExternalId** | Pointer to **NullableString** |  | [optional] 
 **Kind** | Pointer to **string** |  | [optional] 
+**Visibility** | **string** | Who in the organization can see that this project exists. &#x60;private&#x60; (the default): only project members and organization owners and admins. &#x60;public&#x60;: every organization member sees its name in the project list, but only members can open it. A personal project (My space) is always &#x60;private&#x60;. | 
 **ExtractionPurpose** | Pointer to **NullableString** |  | [optional] 
 **ExtractionInclude** | Pointer to **[]string** |  | [optional] 
 **ExtractionSkip** | Pointer to **[]string** |  | [optional] 
 **ExtractionGuidanceRevision** | Pointer to **int32** |  | [optional] 
 **EntityMergeMode** | Pointer to **string** |  | [optional] 
+**NeverArchive** | Pointer to **bool** | True when the rule for unused projects never archives this one | [optional] 
 **CreatedAt** | Pointer to **string** |  | [optional] 
 **UpdatedAt** | Pointer to **string** |  | [optional] 
 
@@ -23,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewCreateProject201ResponseProject
 
-`func NewCreateProject201ResponseProject(id string, slug string, name string, color string, organizationId string, ) *CreateProject201ResponseProject`
+`func NewCreateProject201ResponseProject(id string, slug string, name string, color string, icon NullableString, image NullableString, organizationId string, visibility string, ) *CreateProject201ResponseProject`
 
 NewCreateProject201ResponseProject instantiates a new CreateProject201ResponseProject object
 This constructor will assign default values to properties that have it defined,
@@ -118,6 +122,66 @@ and a boolean to check if the value has been set.
 SetColor sets Color field to given value.
 
 
+### GetIcon
+
+`func (o *CreateProject201ResponseProject) GetIcon() string`
+
+GetIcon returns the Icon field if non-nil, zero value otherwise.
+
+### GetIconOk
+
+`func (o *CreateProject201ResponseProject) GetIconOk() (*string, bool)`
+
+GetIconOk returns a tuple with the Icon field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIcon
+
+`func (o *CreateProject201ResponseProject) SetIcon(v string)`
+
+SetIcon sets Icon field to given value.
+
+
+### SetIconNil
+
+`func (o *CreateProject201ResponseProject) SetIconNil(b bool)`
+
+ SetIconNil sets the value for Icon to be an explicit nil
+
+### UnsetIcon
+`func (o *CreateProject201ResponseProject) UnsetIcon()`
+
+UnsetIcon ensures that no value is present for Icon, not even an explicit nil
+### GetImage
+
+`func (o *CreateProject201ResponseProject) GetImage() string`
+
+GetImage returns the Image field if non-nil, zero value otherwise.
+
+### GetImageOk
+
+`func (o *CreateProject201ResponseProject) GetImageOk() (*string, bool)`
+
+GetImageOk returns a tuple with the Image field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetImage
+
+`func (o *CreateProject201ResponseProject) SetImage(v string)`
+
+SetImage sets Image field to given value.
+
+
+### SetImageNil
+
+`func (o *CreateProject201ResponseProject) SetImageNil(b bool)`
+
+ SetImageNil sets the value for Image to be an explicit nil
+
+### UnsetImage
+`func (o *CreateProject201ResponseProject) UnsetImage()`
+
+UnsetImage ensures that no value is present for Image, not even an explicit nil
 ### GetOrganizationId
 
 `func (o *CreateProject201ResponseProject) GetOrganizationId() string`
@@ -197,6 +261,26 @@ SetKind sets Kind field to given value.
 `func (o *CreateProject201ResponseProject) HasKind() bool`
 
 HasKind returns a boolean if a field has been set.
+
+### GetVisibility
+
+`func (o *CreateProject201ResponseProject) GetVisibility() string`
+
+GetVisibility returns the Visibility field if non-nil, zero value otherwise.
+
+### GetVisibilityOk
+
+`func (o *CreateProject201ResponseProject) GetVisibilityOk() (*string, bool)`
+
+GetVisibilityOk returns a tuple with the Visibility field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVisibility
+
+`func (o *CreateProject201ResponseProject) SetVisibility(v string)`
+
+SetVisibility sets Visibility field to given value.
+
 
 ### GetExtractionPurpose
 
@@ -332,6 +416,31 @@ SetEntityMergeMode sets EntityMergeMode field to given value.
 `func (o *CreateProject201ResponseProject) HasEntityMergeMode() bool`
 
 HasEntityMergeMode returns a boolean if a field has been set.
+
+### GetNeverArchive
+
+`func (o *CreateProject201ResponseProject) GetNeverArchive() bool`
+
+GetNeverArchive returns the NeverArchive field if non-nil, zero value otherwise.
+
+### GetNeverArchiveOk
+
+`func (o *CreateProject201ResponseProject) GetNeverArchiveOk() (*bool, bool)`
+
+GetNeverArchiveOk returns a tuple with the NeverArchive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNeverArchive
+
+`func (o *CreateProject201ResponseProject) SetNeverArchive(v bool)`
+
+SetNeverArchive sets NeverArchive field to given value.
+
+### HasNeverArchive
+
+`func (o *CreateProject201ResponseProject) HasNeverArchive() bool`
+
+HasNeverArchive returns a boolean if a field has been set.
 
 ### GetCreatedAt
 

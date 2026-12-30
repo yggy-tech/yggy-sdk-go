@@ -54,6 +54,8 @@ type APIClient struct {
 
 	DocumentsAPI *DocumentsAPIService
 
+	EnrichmentAPI *EnrichmentAPIService
+
 	GraphAPI *GraphAPIService
 
 	GraphExportsAPI *GraphExportsAPIService
@@ -83,6 +85,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	// API Services
 	c.ChatAPI = (*ChatAPIService)(&c.common)
 	c.DocumentsAPI = (*DocumentsAPIService)(&c.common)
+	c.EnrichmentAPI = (*EnrichmentAPIService)(&c.common)
 	c.GraphAPI = (*GraphAPIService)(&c.common)
 	c.GraphExportsAPI = (*GraphExportsAPIService)(&c.common)
 	c.OntologyAPI = (*OntologyAPIService)(&c.common)

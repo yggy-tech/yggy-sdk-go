@@ -26,14 +26,22 @@ type CreateProject201ResponseProject struct {
 	Slug string `json:"slug"`
 	Name string `json:"name"`
 	Color string `json:"color"`
+	// Shown in place of the initials; null shows the initials
+	Icon NullableString `json:"icon"`
+	// Path of the uploaded image, shown before icon and initials; null without one
+	Image NullableString `json:"image"`
 	OrganizationId string `json:"organizationId"`
 	ExternalId NullableString `json:"externalId,omitempty"`
 	Kind *string `json:"kind,omitempty"`
+	// Who in the organization can see that this project exists. `private` (the default): only project members and organization owners and admins. `public`: every organization member sees its name in the project list, but only members can open it. A personal project (My space) is always `private`.
+	Visibility string `json:"visibility"`
 	ExtractionPurpose NullableString `json:"extractionPurpose,omitempty"`
 	ExtractionInclude []string `json:"extractionInclude,omitempty"`
 	ExtractionSkip []string `json:"extractionSkip,omitempty"`
 	ExtractionGuidanceRevision *int32 `json:"extractionGuidanceRevision,omitempty"`
 	EntityMergeMode *string `json:"entityMergeMode,omitempty"`
+	// True when the rule for unused projects never archives this one
+	NeverArchive *bool `json:"neverArchive,omitempty"`
 	CreatedAt *string `json:"createdAt,omitempty"`
 	UpdatedAt *string `json:"updatedAt,omitempty"`
 }
@@ -44,13 +52,16 @@ type _CreateProject201ResponseProject CreateProject201ResponseProject
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateProject201ResponseProject(id string, slug string, name string, color string, organizationId string) *CreateProject201ResponseProject {
+func NewCreateProject201ResponseProject(id string, slug string, name string, color string, icon NullableString, image NullableString, organizationId string, visibility string) *CreateProject201ResponseProject {
 	this := CreateProject201ResponseProject{}
 	this.Id = id
 	this.Slug = slug
 	this.Name = name
 	this.Color = color
+	this.Icon = icon
+	this.Image = image
 	this.OrganizationId = organizationId
+	this.Visibility = visibility
 	return &this
 }
 
@@ -158,6 +169,58 @@ func (o *CreateProject201ResponseProject) SetColor(v string) {
 	o.Color = v
 }
 
+// GetIcon returns the Icon field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateProject201ResponseProject) GetIcon() string {
+	if o == nil || o.Icon.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Icon.Get()
+}
+
+// GetIconOk returns a tuple with the Icon field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateProject201ResponseProject) GetIconOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Icon.Get(), o.Icon.IsSet()
+}
+
+// SetIcon sets field value
+func (o *CreateProject201ResponseProject) SetIcon(v string) {
+	o.Icon.Set(&v)
+}
+
+// GetImage returns the Image field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateProject201ResponseProject) GetImage() string {
+	if o == nil || o.Image.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Image.Get()
+}
+
+// GetImageOk returns a tuple with the Image field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateProject201ResponseProject) GetImageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Image.Get(), o.Image.IsSet()
+}
+
+// SetImage sets field value
+func (o *CreateProject201ResponseProject) SetImage(v string) {
+	o.Image.Set(&v)
+}
+
 // GetOrganizationId returns the OrganizationId field value
 func (o *CreateProject201ResponseProject) GetOrganizationId() string {
 	if o == nil {
@@ -254,6 +317,30 @@ func (o *CreateProject201ResponseProject) HasKind() bool {
 // SetKind gets a reference to the given string and assigns it to the Kind field.
 func (o *CreateProject201ResponseProject) SetKind(v string) {
 	o.Kind = &v
+}
+
+// GetVisibility returns the Visibility field value
+func (o *CreateProject201ResponseProject) GetVisibility() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value
+// and a boolean to check if the value has been set.
+func (o *CreateProject201ResponseProject) GetVisibilityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Visibility, true
+}
+
+// SetVisibility sets field value
+func (o *CreateProject201ResponseProject) SetVisibility(v string) {
+	o.Visibility = v
 }
 
 // GetExtractionPurpose returns the ExtractionPurpose field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -426,6 +513,38 @@ func (o *CreateProject201ResponseProject) SetEntityMergeMode(v string) {
 	o.EntityMergeMode = &v
 }
 
+// GetNeverArchive returns the NeverArchive field value if set, zero value otherwise.
+func (o *CreateProject201ResponseProject) GetNeverArchive() bool {
+	if o == nil || IsNil(o.NeverArchive) {
+		var ret bool
+		return ret
+	}
+	return *o.NeverArchive
+}
+
+// GetNeverArchiveOk returns a tuple with the NeverArchive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProject201ResponseProject) GetNeverArchiveOk() (*bool, bool) {
+	if o == nil || IsNil(o.NeverArchive) {
+		return nil, false
+	}
+	return o.NeverArchive, true
+}
+
+// HasNeverArchive returns a boolean if a field has been set.
+func (o *CreateProject201ResponseProject) HasNeverArchive() bool {
+	if o != nil && !IsNil(o.NeverArchive) {
+		return true
+	}
+
+	return false
+}
+
+// SetNeverArchive gets a reference to the given bool and assigns it to the NeverArchive field.
+func (o *CreateProject201ResponseProject) SetNeverArchive(v bool) {
+	o.NeverArchive = &v
+}
+
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
 func (o *CreateProject201ResponseProject) GetCreatedAt() string {
 	if o == nil || IsNil(o.CreatedAt) {
@@ -504,6 +623,8 @@ func (o CreateProject201ResponseProject) ToMap() (map[string]interface{}, error)
 	toSerialize["slug"] = o.Slug
 	toSerialize["name"] = o.Name
 	toSerialize["color"] = o.Color
+	toSerialize["icon"] = o.Icon.Get()
+	toSerialize["image"] = o.Image.Get()
 	toSerialize["organizationId"] = o.OrganizationId
 	if o.ExternalId.IsSet() {
 		toSerialize["externalId"] = o.ExternalId.Get()
@@ -511,6 +632,7 @@ func (o CreateProject201ResponseProject) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Kind) {
 		toSerialize["kind"] = o.Kind
 	}
+	toSerialize["visibility"] = o.Visibility
 	if o.ExtractionPurpose.IsSet() {
 		toSerialize["extractionPurpose"] = o.ExtractionPurpose.Get()
 	}
@@ -525,6 +647,9 @@ func (o CreateProject201ResponseProject) ToMap() (map[string]interface{}, error)
 	}
 	if !IsNil(o.EntityMergeMode) {
 		toSerialize["entityMergeMode"] = o.EntityMergeMode
+	}
+	if !IsNil(o.NeverArchive) {
+		toSerialize["neverArchive"] = o.NeverArchive
 	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["createdAt"] = o.CreatedAt
@@ -544,7 +669,10 @@ func (o *CreateProject201ResponseProject) UnmarshalJSON(data []byte) (err error)
 		"slug",
 		"name",
 		"color",
+		"icon",
+		"image",
 		"organizationId",
+		"visibility",
 	}
 
 	allProperties := make(map[string]interface{})
