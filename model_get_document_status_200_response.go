@@ -25,12 +25,14 @@ type GetDocumentStatus200Response struct {
 	DocumentId string `json:"documentId"`
 	Step *string `json:"step,omitempty"`
 	Progress float32 `json:"progress"`
+	DocumentStatus *string `json:"documentStatus,omitempty"`
 	Message *string `json:"message,omitempty"`
 	Paused *bool `json:"paused,omitempty"`
 	Completed bool `json:"completed"`
 	Failed bool `json:"failed"`
 	Stored *bool `json:"stored,omitempty"`
 	AwaitingOntologyReview *bool `json:"awaitingOntologyReview,omitempty"`
+	AwaitingGraph *bool `json:"awaitingGraph,omitempty"`
 	OntologyReviewId *string `json:"ontologyReviewId,omitempty"`
 	OntologyProposalCount *float32 `json:"ontologyProposalCount,omitempty"`
 	Error *string `json:"error,omitempty"`
@@ -40,6 +42,7 @@ type GetDocumentStatus200Response struct {
 	WorkflowError *string `json:"workflowError,omitempty"`
 	Retryable *bool `json:"retryable,omitempty"`
 	TriplesExtracted *float32 `json:"triplesExtracted,omitempty"`
+	Outcome *string `json:"outcome,omitempty"`
 	InputTokens *float32 `json:"inputTokens,omitempty"`
 	OutputTokens *float32 `json:"outputTokens,omitempty"`
 	ExtractionTier *string `json:"extractionTier,omitempty"`
@@ -153,6 +156,38 @@ func (o *GetDocumentStatus200Response) GetProgressOk() (*float32, bool) {
 // SetProgress sets field value
 func (o *GetDocumentStatus200Response) SetProgress(v float32) {
 	o.Progress = v
+}
+
+// GetDocumentStatus returns the DocumentStatus field value if set, zero value otherwise.
+func (o *GetDocumentStatus200Response) GetDocumentStatus() string {
+	if o == nil || IsNil(o.DocumentStatus) {
+		var ret string
+		return ret
+	}
+	return *o.DocumentStatus
+}
+
+// GetDocumentStatusOk returns a tuple with the DocumentStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetDocumentStatus200Response) GetDocumentStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.DocumentStatus) {
+		return nil, false
+	}
+	return o.DocumentStatus, true
+}
+
+// HasDocumentStatus returns a boolean if a field has been set.
+func (o *GetDocumentStatus200Response) HasDocumentStatus() bool {
+	if o != nil && !IsNil(o.DocumentStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetDocumentStatus gets a reference to the given string and assigns it to the DocumentStatus field.
+func (o *GetDocumentStatus200Response) SetDocumentStatus(v string) {
+	o.DocumentStatus = &v
 }
 
 // GetMessage returns the Message field value if set, zero value otherwise.
@@ -329,6 +364,38 @@ func (o *GetDocumentStatus200Response) HasAwaitingOntologyReview() bool {
 // SetAwaitingOntologyReview gets a reference to the given bool and assigns it to the AwaitingOntologyReview field.
 func (o *GetDocumentStatus200Response) SetAwaitingOntologyReview(v bool) {
 	o.AwaitingOntologyReview = &v
+}
+
+// GetAwaitingGraph returns the AwaitingGraph field value if set, zero value otherwise.
+func (o *GetDocumentStatus200Response) GetAwaitingGraph() bool {
+	if o == nil || IsNil(o.AwaitingGraph) {
+		var ret bool
+		return ret
+	}
+	return *o.AwaitingGraph
+}
+
+// GetAwaitingGraphOk returns a tuple with the AwaitingGraph field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetDocumentStatus200Response) GetAwaitingGraphOk() (*bool, bool) {
+	if o == nil || IsNil(o.AwaitingGraph) {
+		return nil, false
+	}
+	return o.AwaitingGraph, true
+}
+
+// HasAwaitingGraph returns a boolean if a field has been set.
+func (o *GetDocumentStatus200Response) HasAwaitingGraph() bool {
+	if o != nil && !IsNil(o.AwaitingGraph) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwaitingGraph gets a reference to the given bool and assigns it to the AwaitingGraph field.
+func (o *GetDocumentStatus200Response) SetAwaitingGraph(v bool) {
+	o.AwaitingGraph = &v
 }
 
 // GetOntologyReviewId returns the OntologyReviewId field value if set, zero value otherwise.
@@ -617,6 +684,38 @@ func (o *GetDocumentStatus200Response) HasTriplesExtracted() bool {
 // SetTriplesExtracted gets a reference to the given float32 and assigns it to the TriplesExtracted field.
 func (o *GetDocumentStatus200Response) SetTriplesExtracted(v float32) {
 	o.TriplesExtracted = &v
+}
+
+// GetOutcome returns the Outcome field value if set, zero value otherwise.
+func (o *GetDocumentStatus200Response) GetOutcome() string {
+	if o == nil || IsNil(o.Outcome) {
+		var ret string
+		return ret
+	}
+	return *o.Outcome
+}
+
+// GetOutcomeOk returns a tuple with the Outcome field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetDocumentStatus200Response) GetOutcomeOk() (*string, bool) {
+	if o == nil || IsNil(o.Outcome) {
+		return nil, false
+	}
+	return o.Outcome, true
+}
+
+// HasOutcome returns a boolean if a field has been set.
+func (o *GetDocumentStatus200Response) HasOutcome() bool {
+	if o != nil && !IsNil(o.Outcome) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutcome gets a reference to the given string and assigns it to the Outcome field.
+func (o *GetDocumentStatus200Response) SetOutcome(v string) {
+	o.Outcome = &v
 }
 
 // GetInputTokens returns the InputTokens field value if set, zero value otherwise.
@@ -914,6 +1013,9 @@ func (o GetDocumentStatus200Response) ToMap() (map[string]interface{}, error) {
 		toSerialize["step"] = o.Step
 	}
 	toSerialize["progress"] = o.Progress
+	if !IsNil(o.DocumentStatus) {
+		toSerialize["documentStatus"] = o.DocumentStatus
+	}
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
 	}
@@ -927,6 +1029,9 @@ func (o GetDocumentStatus200Response) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AwaitingOntologyReview) {
 		toSerialize["awaitingOntologyReview"] = o.AwaitingOntologyReview
+	}
+	if !IsNil(o.AwaitingGraph) {
+		toSerialize["awaitingGraph"] = o.AwaitingGraph
 	}
 	if !IsNil(o.OntologyReviewId) {
 		toSerialize["ontologyReviewId"] = o.OntologyReviewId
@@ -954,6 +1059,9 @@ func (o GetDocumentStatus200Response) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TriplesExtracted) {
 		toSerialize["triplesExtracted"] = o.TriplesExtracted
+	}
+	if !IsNil(o.Outcome) {
+		toSerialize["outcome"] = o.Outcome
 	}
 	if !IsNil(o.InputTokens) {
 		toSerialize["inputTokens"] = o.InputTokens

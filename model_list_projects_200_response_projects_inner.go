@@ -26,19 +26,39 @@ type ListProjects200ResponseProjectsInner struct {
 	Slug string `json:"slug"`
 	Name string `json:"name"`
 	Color string `json:"color"`
+	// Shown in place of the initials; null shows the initials
+	Icon NullableString `json:"icon"`
+	// Path of the uploaded image, shown before icon and initials; null without one
+	Image NullableString `json:"image"`
 	OrganizationId string `json:"organizationId"`
 	ExternalId NullableString `json:"externalId,omitempty"`
 	Kind *string `json:"kind,omitempty"`
+	// Who in the organization can see that this project exists. `private` (the default): only project members and organization owners and admins. `public`: every organization member sees its name in the project list, but only members can open it. A personal project (My space) is always `private`.
+	Visibility string `json:"visibility"`
 	ExtractionPurpose NullableString `json:"extractionPurpose,omitempty"`
 	ExtractionInclude []string `json:"extractionInclude,omitempty"`
 	ExtractionSkip []string `json:"extractionSkip,omitempty"`
 	ExtractionGuidanceRevision *int32 `json:"extractionGuidanceRevision,omitempty"`
 	EntityMergeMode *string `json:"entityMergeMode,omitempty"`
+	// True when the rule for unused projects never archives this one
+	NeverArchive *bool `json:"neverArchive,omitempty"`
 	CreatedAt *string `json:"createdAt,omitempty"`
 	UpdatedAt *string `json:"updatedAt,omitempty"`
-	DocumentCount int32 `json:"documentCount"`
-	TripleCount int32 `json:"tripleCount"`
-	EntityCount int32 `json:"entityCount"`
+	// Documents in the project. Null when `isMember` is false: a public project's numbers are for its members only.
+	DocumentCount NullableInt32 `json:"documentCount"`
+	// Relations (triples) in the project. Null when `isMember` is false: a public project's numbers are for its members only. Also null while it is archived.
+	TripleCount NullableInt32 `json:"tripleCount"`
+	// Entities in the project. Null when `isMember` is false: a public project's numbers are for its members only. Also null while it is archived.
+	EntityCount NullableInt32 `json:"entityCount"`
+	// The project's biggest groups, up to 6, largest first, without names or ids. An empty list for a project without entities; null while the project's groups are being prepared, when your organization has no groups to read, and when `isMember` is false.
+	Fingerprint []ListProjects200ResponseProjectsInnerFingerprintInner `json:"fingerprint"`
+	Storage ListProjects200ResponseProjectsInnerStorage `json:"storage"`
+	// False for the default project, My space, migration projects, and while `isMember` is false
+	Archivable bool `json:"archivable"`
+	// When the rule for unused projects archives it, once its admins were told. Using the project clears it.
+	ArchivesAt NullableString `json:"archivesAt"`
+	// True when the caller can open the project: a project member, an organization owner or admin, or an organization API key. False for a public project the caller is not a member of.
+	IsMember bool `json:"isMember"`
 }
 
 type _ListProjects200ResponseProjectsInner ListProjects200ResponseProjectsInner
@@ -47,16 +67,24 @@ type _ListProjects200ResponseProjectsInner ListProjects200ResponseProjectsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListProjects200ResponseProjectsInner(id string, slug string, name string, color string, organizationId string, documentCount int32, tripleCount int32, entityCount int32) *ListProjects200ResponseProjectsInner {
+func NewListProjects200ResponseProjectsInner(id string, slug string, name string, color string, icon NullableString, image NullableString, organizationId string, visibility string, documentCount NullableInt32, tripleCount NullableInt32, entityCount NullableInt32, fingerprint []ListProjects200ResponseProjectsInnerFingerprintInner, storage ListProjects200ResponseProjectsInnerStorage, archivable bool, archivesAt NullableString, isMember bool) *ListProjects200ResponseProjectsInner {
 	this := ListProjects200ResponseProjectsInner{}
 	this.Id = id
 	this.Slug = slug
 	this.Name = name
 	this.Color = color
+	this.Icon = icon
+	this.Image = image
 	this.OrganizationId = organizationId
+	this.Visibility = visibility
 	this.DocumentCount = documentCount
 	this.TripleCount = tripleCount
 	this.EntityCount = entityCount
+	this.Fingerprint = fingerprint
+	this.Storage = storage
+	this.Archivable = archivable
+	this.ArchivesAt = archivesAt
+	this.IsMember = isMember
 	return &this
 }
 
@@ -164,6 +192,58 @@ func (o *ListProjects200ResponseProjectsInner) SetColor(v string) {
 	o.Color = v
 }
 
+// GetIcon returns the Icon field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ListProjects200ResponseProjectsInner) GetIcon() string {
+	if o == nil || o.Icon.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Icon.Get()
+}
+
+// GetIconOk returns a tuple with the Icon field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListProjects200ResponseProjectsInner) GetIconOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Icon.Get(), o.Icon.IsSet()
+}
+
+// SetIcon sets field value
+func (o *ListProjects200ResponseProjectsInner) SetIcon(v string) {
+	o.Icon.Set(&v)
+}
+
+// GetImage returns the Image field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ListProjects200ResponseProjectsInner) GetImage() string {
+	if o == nil || o.Image.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Image.Get()
+}
+
+// GetImageOk returns a tuple with the Image field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListProjects200ResponseProjectsInner) GetImageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Image.Get(), o.Image.IsSet()
+}
+
+// SetImage sets field value
+func (o *ListProjects200ResponseProjectsInner) SetImage(v string) {
+	o.Image.Set(&v)
+}
+
 // GetOrganizationId returns the OrganizationId field value
 func (o *ListProjects200ResponseProjectsInner) GetOrganizationId() string {
 	if o == nil {
@@ -260,6 +340,30 @@ func (o *ListProjects200ResponseProjectsInner) HasKind() bool {
 // SetKind gets a reference to the given string and assigns it to the Kind field.
 func (o *ListProjects200ResponseProjectsInner) SetKind(v string) {
 	o.Kind = &v
+}
+
+// GetVisibility returns the Visibility field value
+func (o *ListProjects200ResponseProjectsInner) GetVisibility() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value
+// and a boolean to check if the value has been set.
+func (o *ListProjects200ResponseProjectsInner) GetVisibilityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Visibility, true
+}
+
+// SetVisibility sets field value
+func (o *ListProjects200ResponseProjectsInner) SetVisibility(v string) {
+	o.Visibility = v
 }
 
 // GetExtractionPurpose returns the ExtractionPurpose field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -432,6 +536,38 @@ func (o *ListProjects200ResponseProjectsInner) SetEntityMergeMode(v string) {
 	o.EntityMergeMode = &v
 }
 
+// GetNeverArchive returns the NeverArchive field value if set, zero value otherwise.
+func (o *ListProjects200ResponseProjectsInner) GetNeverArchive() bool {
+	if o == nil || IsNil(o.NeverArchive) {
+		var ret bool
+		return ret
+	}
+	return *o.NeverArchive
+}
+
+// GetNeverArchiveOk returns a tuple with the NeverArchive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListProjects200ResponseProjectsInner) GetNeverArchiveOk() (*bool, bool) {
+	if o == nil || IsNil(o.NeverArchive) {
+		return nil, false
+	}
+	return o.NeverArchive, true
+}
+
+// HasNeverArchive returns a boolean if a field has been set.
+func (o *ListProjects200ResponseProjectsInner) HasNeverArchive() bool {
+	if o != nil && !IsNil(o.NeverArchive) {
+		return true
+	}
+
+	return false
+}
+
+// SetNeverArchive gets a reference to the given bool and assigns it to the NeverArchive field.
+func (o *ListProjects200ResponseProjectsInner) SetNeverArchive(v bool) {
+	o.NeverArchive = &v
+}
+
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
 func (o *ListProjects200ResponseProjectsInner) GetCreatedAt() string {
 	if o == nil || IsNil(o.CreatedAt) {
@@ -497,75 +633,205 @@ func (o *ListProjects200ResponseProjectsInner) SetUpdatedAt(v string) {
 }
 
 // GetDocumentCount returns the DocumentCount field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ListProjects200ResponseProjectsInner) GetDocumentCount() int32 {
-	if o == nil {
+	if o == nil || o.DocumentCount.Get() == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.DocumentCount
+	return *o.DocumentCount.Get()
 }
 
 // GetDocumentCountOk returns a tuple with the DocumentCount field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ListProjects200ResponseProjectsInner) GetDocumentCountOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DocumentCount, true
+	return o.DocumentCount.Get(), o.DocumentCount.IsSet()
 }
 
 // SetDocumentCount sets field value
 func (o *ListProjects200ResponseProjectsInner) SetDocumentCount(v int32) {
-	o.DocumentCount = v
+	o.DocumentCount.Set(&v)
 }
 
 // GetTripleCount returns the TripleCount field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ListProjects200ResponseProjectsInner) GetTripleCount() int32 {
-	if o == nil {
+	if o == nil || o.TripleCount.Get() == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.TripleCount
+	return *o.TripleCount.Get()
 }
 
 // GetTripleCountOk returns a tuple with the TripleCount field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ListProjects200ResponseProjectsInner) GetTripleCountOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.TripleCount, true
+	return o.TripleCount.Get(), o.TripleCount.IsSet()
 }
 
 // SetTripleCount sets field value
 func (o *ListProjects200ResponseProjectsInner) SetTripleCount(v int32) {
-	o.TripleCount = v
+	o.TripleCount.Set(&v)
 }
 
 // GetEntityCount returns the EntityCount field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ListProjects200ResponseProjectsInner) GetEntityCount() int32 {
-	if o == nil {
+	if o == nil || o.EntityCount.Get() == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.EntityCount
+	return *o.EntityCount.Get()
 }
 
 // GetEntityCountOk returns a tuple with the EntityCount field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ListProjects200ResponseProjectsInner) GetEntityCountOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.EntityCount, true
+	return o.EntityCount.Get(), o.EntityCount.IsSet()
 }
 
 // SetEntityCount sets field value
 func (o *ListProjects200ResponseProjectsInner) SetEntityCount(v int32) {
-	o.EntityCount = v
+	o.EntityCount.Set(&v)
+}
+
+// GetFingerprint returns the Fingerprint field value
+// If the value is explicit nil, the zero value for []ListProjects200ResponseProjectsInnerFingerprintInner will be returned
+func (o *ListProjects200ResponseProjectsInner) GetFingerprint() []ListProjects200ResponseProjectsInnerFingerprintInner {
+	if o == nil {
+		var ret []ListProjects200ResponseProjectsInnerFingerprintInner
+		return ret
+	}
+
+	return o.Fingerprint
+}
+
+// GetFingerprintOk returns a tuple with the Fingerprint field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListProjects200ResponseProjectsInner) GetFingerprintOk() ([]ListProjects200ResponseProjectsInnerFingerprintInner, bool) {
+	if o == nil || IsNil(o.Fingerprint) {
+		return nil, false
+	}
+	return o.Fingerprint, true
+}
+
+// SetFingerprint sets field value
+func (o *ListProjects200ResponseProjectsInner) SetFingerprint(v []ListProjects200ResponseProjectsInnerFingerprintInner) {
+	o.Fingerprint = v
+}
+
+// GetStorage returns the Storage field value
+func (o *ListProjects200ResponseProjectsInner) GetStorage() ListProjects200ResponseProjectsInnerStorage {
+	if o == nil {
+		var ret ListProjects200ResponseProjectsInnerStorage
+		return ret
+	}
+
+	return o.Storage
+}
+
+// GetStorageOk returns a tuple with the Storage field value
+// and a boolean to check if the value has been set.
+func (o *ListProjects200ResponseProjectsInner) GetStorageOk() (*ListProjects200ResponseProjectsInnerStorage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Storage, true
+}
+
+// SetStorage sets field value
+func (o *ListProjects200ResponseProjectsInner) SetStorage(v ListProjects200ResponseProjectsInnerStorage) {
+	o.Storage = v
+}
+
+// GetArchivable returns the Archivable field value
+func (o *ListProjects200ResponseProjectsInner) GetArchivable() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Archivable
+}
+
+// GetArchivableOk returns a tuple with the Archivable field value
+// and a boolean to check if the value has been set.
+func (o *ListProjects200ResponseProjectsInner) GetArchivableOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Archivable, true
+}
+
+// SetArchivable sets field value
+func (o *ListProjects200ResponseProjectsInner) SetArchivable(v bool) {
+	o.Archivable = v
+}
+
+// GetArchivesAt returns the ArchivesAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ListProjects200ResponseProjectsInner) GetArchivesAt() string {
+	if o == nil || o.ArchivesAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ArchivesAt.Get()
+}
+
+// GetArchivesAtOk returns a tuple with the ArchivesAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListProjects200ResponseProjectsInner) GetArchivesAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ArchivesAt.Get(), o.ArchivesAt.IsSet()
+}
+
+// SetArchivesAt sets field value
+func (o *ListProjects200ResponseProjectsInner) SetArchivesAt(v string) {
+	o.ArchivesAt.Set(&v)
+}
+
+// GetIsMember returns the IsMember field value
+func (o *ListProjects200ResponseProjectsInner) GetIsMember() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsMember
+}
+
+// GetIsMemberOk returns a tuple with the IsMember field value
+// and a boolean to check if the value has been set.
+func (o *ListProjects200ResponseProjectsInner) GetIsMemberOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsMember, true
+}
+
+// SetIsMember sets field value
+func (o *ListProjects200ResponseProjectsInner) SetIsMember(v bool) {
+	o.IsMember = v
 }
 
 func (o ListProjects200ResponseProjectsInner) MarshalJSON() ([]byte, error) {
@@ -582,6 +848,8 @@ func (o ListProjects200ResponseProjectsInner) ToMap() (map[string]interface{}, e
 	toSerialize["slug"] = o.Slug
 	toSerialize["name"] = o.Name
 	toSerialize["color"] = o.Color
+	toSerialize["icon"] = o.Icon.Get()
+	toSerialize["image"] = o.Image.Get()
 	toSerialize["organizationId"] = o.OrganizationId
 	if o.ExternalId.IsSet() {
 		toSerialize["externalId"] = o.ExternalId.Get()
@@ -589,6 +857,7 @@ func (o ListProjects200ResponseProjectsInner) ToMap() (map[string]interface{}, e
 	if !IsNil(o.Kind) {
 		toSerialize["kind"] = o.Kind
 	}
+	toSerialize["visibility"] = o.Visibility
 	if o.ExtractionPurpose.IsSet() {
 		toSerialize["extractionPurpose"] = o.ExtractionPurpose.Get()
 	}
@@ -604,15 +873,25 @@ func (o ListProjects200ResponseProjectsInner) ToMap() (map[string]interface{}, e
 	if !IsNil(o.EntityMergeMode) {
 		toSerialize["entityMergeMode"] = o.EntityMergeMode
 	}
+	if !IsNil(o.NeverArchive) {
+		toSerialize["neverArchive"] = o.NeverArchive
+	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
-	toSerialize["documentCount"] = o.DocumentCount
-	toSerialize["tripleCount"] = o.TripleCount
-	toSerialize["entityCount"] = o.EntityCount
+	toSerialize["documentCount"] = o.DocumentCount.Get()
+	toSerialize["tripleCount"] = o.TripleCount.Get()
+	toSerialize["entityCount"] = o.EntityCount.Get()
+	if o.Fingerprint != nil {
+		toSerialize["fingerprint"] = o.Fingerprint
+	}
+	toSerialize["storage"] = o.Storage
+	toSerialize["archivable"] = o.Archivable
+	toSerialize["archivesAt"] = o.ArchivesAt.Get()
+	toSerialize["isMember"] = o.IsMember
 	return toSerialize, nil
 }
 
@@ -625,10 +904,18 @@ func (o *ListProjects200ResponseProjectsInner) UnmarshalJSON(data []byte) (err e
 		"slug",
 		"name",
 		"color",
+		"icon",
+		"image",
 		"organizationId",
+		"visibility",
 		"documentCount",
 		"tripleCount",
 		"entityCount",
+		"fingerprint",
+		"storage",
+		"archivable",
+		"archivesAt",
+		"isMember",
 	}
 
 	allProperties := make(map[string]interface{})

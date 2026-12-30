@@ -28,6 +28,8 @@ type CreateProjectRequest struct {
 	Slug string `json:"slug" validate:"regexp=^[a-z0-9-]+$"`
 	// Project color preset (auto-assigned if omitted)
 	Color *string `json:"color,omitempty"`
+	// Icon shown in place of the initials
+	Icon *string `json:"icon,omitempty"`
 }
 
 type _CreateProjectRequest CreateProjectRequest
@@ -131,6 +133,38 @@ func (o *CreateProjectRequest) SetColor(v string) {
 	o.Color = &v
 }
 
+// GetIcon returns the Icon field value if set, zero value otherwise.
+func (o *CreateProjectRequest) GetIcon() string {
+	if o == nil || IsNil(o.Icon) {
+		var ret string
+		return ret
+	}
+	return *o.Icon
+}
+
+// GetIconOk returns a tuple with the Icon field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProjectRequest) GetIconOk() (*string, bool) {
+	if o == nil || IsNil(o.Icon) {
+		return nil, false
+	}
+	return o.Icon, true
+}
+
+// HasIcon returns a boolean if a field has been set.
+func (o *CreateProjectRequest) HasIcon() bool {
+	if o != nil && !IsNil(o.Icon) {
+		return true
+	}
+
+	return false
+}
+
+// SetIcon gets a reference to the given string and assigns it to the Icon field.
+func (o *CreateProjectRequest) SetIcon(v string) {
+	o.Icon = &v
+}
+
 func (o CreateProjectRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -145,6 +179,9 @@ func (o CreateProjectRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["slug"] = o.Slug
 	if !IsNil(o.Color) {
 		toSerialize["color"] = o.Color
+	}
+	if !IsNil(o.Icon) {
+		toSerialize["icon"] = o.Icon
 	}
 	return toSerialize, nil
 }
